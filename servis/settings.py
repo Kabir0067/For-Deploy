@@ -121,7 +121,7 @@ STATIC_URL = 'static/'
 # Email configuration
 FEEDBACK_EMAIL = 'chatgpt0067@gmail.com'
 SMTP_USER = 'chatgpt0067@gmail.com'
-SMTP_PASSWORD = 'wyde ctnn cvek dqpl'
+SMTP_PASSWORD = ""
 SMTP_HOST = 'smtp.gmail.com'
 SMTP_PORT = 587
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
