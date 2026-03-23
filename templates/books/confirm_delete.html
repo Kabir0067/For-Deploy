@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Book{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block subtitle %}FBV + role_required + permission_required{% endblock %}
+
+{% block content %}
+    <div class="card" style="max-width: 700px;">
+        <p>
+            Шумо дар ҳақиқат мехоҳед китобии
+            <strong>{{ book.title }}</strong>-ро ҳазф кунед?
+        </p>
+        <p class="muted">
+            Delete дар ин ҷо танҳо барои Admin иҷозат дода шудааст,
+            то RBAC дар мисоли зинда аниқ намоён шавад.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit" class="btn-red">Ҳазф кардан</button>
+                <a href="{% url 'book_list' %}" class="btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Library Permissions Dashboard{% endblock %}
+{% block subtitle %}Дар ин саҳифа role, built-in permissions ва custom permission дар як ҷо нишон дода мешаванд{% endblock %}
+
+{% block content %}
+    <div class="grid grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+            <h2 style="margin-top: 0;">Истифодабарандаи ҷорӣ</h2>
+            <p><strong>{{ current_user.username }}</strong> бо email-и тасдиқшуда ворид шудааст.</p>
+            <p class="muted">
+                Ин блок барои дарс фаҳмондан хуб аст: аввал user-ро мебинем, баъд role-ҳояшро, баъд permission-ҳояшро.
+            </p>
+
+            <div class="badge-list">
+                {% for role_name in role_names %}
+                    <span class="badge">{{ role_name }}</span>
+                {% empty %}
+                    <span class="badge">Role надорад</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">Матритсаи RBAC</h2>
+            <p><strong>Student</strong>: танҳо view.</p>
+            <p><strong>Teacher</strong>: view, add, change ва statistics.</p>
+            <p><strong>Admin</strong>: ҳамаи амалҳо, аз ҷумла delete.</p>
+            <p class="muted">Delete-ро қасдан танҳо ба Admin додем, то фарқи role-ҳо равшан шавад.</p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 18px;">
+        <h2 style="margin-top: 0;">Permission-ҳои фаъол</h2>
+        <div class="badge-list">
+            {% for permission_code in permission_codes %}
+                <span class="badge">{{ permission_code }}</span>
+            {% empty %}
+                <span class="badge">Permission нест</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+            <h2 style="margin-top: 0;">CRUD барои Authors</h2>
+            <p class="muted">Ин қисм бо function-based view сохта шудааст.</p>
+            <div class="actions">
+                {% if can_view_authors %}
+                    <a href="{% url 'author_list' %}">Кушодани Authors</a>
+                {% endif %}
+                {% if can_add_authors %}
+                    <a href="{% url 'author_create' %}" class="btn-green">Add Author</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">CRUD барои Books</h2>
+            <p class="muted">Ин қисм ҳам бо function-based view сохта шудааст.</p>
+            <div class="actions">
+                {% if can_view_books %}
+                    <a href="{% url 'book_list' %}">Кушодани Books</a>
+                {% endif %}
+                {% if can_add_books %}
+                    <a href="{% url 'book_create' %}" class="btn-green">Add Book</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom: 18px;">
+        <div class="card" style="background: #f0fdfa;">
+            <h2 style="margin-top: 0;">Filter Authors</h2>
+            <form method="get">
+                {{ author_filter.form.as_p }}
+                <div class="actions">
+                    <button type="submit">Filter</button>
+                    <a href="{% url 'home' %}" class="btn-outline">Clear</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card" style="background: #eff6ff;">
+            <h2 style="margin-top: 0;">Filter Books</h2>
+            <form method="get">
+                {{ book_filter.form.as_p }}
+                <div class="actions">
+                    <button type="submit">Filter</button>
+                    <a href="{% url 'home' %}" class="btn-outline">Clear</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 18px;">
+        <h2 style="margin-top: 0;">Custom Permission Demo</h2>
+        {% if can_view_statistics %}
+            <p>
+                Шумо permission-и махсуси <strong>`app.view_book_statistics`</strong> доред,
+                бинобар ин statistics намоён аст.
+            </p>
+            <p>
+                Average price of filtered books:
+                <strong>{{ stats.average_price|default_if_none:"0"|floatformat:2 }}</strong>
+            </p>
+        {% else %}
+            <div class="empty-box">
+                Ин блок қасдан пинҳон аст, зеро user permission-и махсуси statistics надорад.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card" style="margin-bottom: 18px;">
+        <h2 style="margin-top: 0;">Authors ва reverse relation</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Муаллиф</th>
+                    <th>Шумораи китобҳо</th>
+                    <th>Китобҳо</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for author in author_filter.qs %}
+                    <tr>
+                        <td>{{ author.name }}</td>
+                        <td>{{ author.total_books }}</td>
+                        <td>
+                            {% for book in author.books.all %}
+                                {{ book.title }}<br>
+                            {% empty %}
+                                Китоб нест
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">Муаллиф ёфт нашуд</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top: 0;">Books ва JOIN</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Китоб</th>
+                    <th>Муаллиф</th>
+                    <th>Нарх</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in book_filter.qs %}
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author.name }}</td>
+                        <td>{{ book.price }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3">Китоб ёфт нашуд</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

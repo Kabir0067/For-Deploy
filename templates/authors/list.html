@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Authors{% endblock %}
+{% block heading %}Authors CRUD - FBV{% endblock %}
+{% block subtitle %}Ин саҳифа function-based view ва decorator-ҳои custom permission-ро нишон медиҳад{% endblock %}
+
+{% block content %}
+    <div class="card" style="margin-bottom: 18px;">
+        <h2 style="margin-top: 0;">Чӣ тавр кор мекунад?</h2>
+        <p class="muted">
+            `author_list`, `author_create`, `author_update`, `author_delete` ҳамаашон function-based view ҳастанд.
+            Ба болои онҳо decorator гузошта шудааст, то permission санҷида шавад.
+        </p>
+        <div class="actions">
+            {% if can_add_authors %}
+                <a href="{% url 'author_create' %}" class="btn-green">Муаллифи нав</a>
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn-outline">Back to dashboard</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ном</th>
+                    <th>Шумораи китобҳо</th>
+                    <th>Амалҳо</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for author in authors %}
+                    <tr>
+                        <td>{{ author.id }}</td>
+                        <td>{{ author.name }}</td>
+                        <td>{{ author.total_books }}</td>
+                        <td>
+                            <div class="actions">
+                                {% if can_change_authors %}
+                                    <a href="{% url 'author_update' author.id %}" class="btn-gold">Edit</a>
+                                {% endif %}
+                                {% if can_delete_authors %}
+                                    <a href="{% url 'author_delete' author.id %}" class="btn-red">Delete</a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">Муаллиф ҳоло нест</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
