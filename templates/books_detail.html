@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Book Details</h1>
+    <div class="book-details">
+        <h2 class="book-title">{{ book.title }}</h2>
+        <p class="book-author"><strong>Author:</strong> <em>{{ book.author }}</em></p>
+        <p class="book-price"><strong>Price:</strong> <span class="price">${{ book.price }}</span></p>
+        {% if book.img %}
+            <img src="{{ book.img.url }}" alt="{{ book.title }}" class="book-image">
+        {% else %}
+            <p class="no-image">No image available.</p>
+        {% endif %}
+    </div>
+    <style>
+        .book-details {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .book-title {
+            color: #007bff;
+            font-family: 'Arial', sans-serif;
+            font-size: 24px;
+            text-align: center;
+        }
+        .book-author, .book-price {
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+        }
+        .price {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .book-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+            border: 2px solid #007bff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .no-image {
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</body>
+</html>

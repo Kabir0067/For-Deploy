@@ -1,24 +1,12 @@
 from django.urls import path
-
-from .views import (
-    change_password,
-    confirm_email,
-    email_confirmation_sent,
-    forgot_password,
-    login_view,
-    logout_view,
-    registrations,
-    reset_password,
-)
-
+from django.views.generic import RedirectView
+from .views import BooksListView, BooksCreateView, BooksUpdateView, BooksDeleteView, BooksDetailView
 
 urlpatterns = [
-    path('', login_view, name='login'),
-    path('register/', registrations, name='register'),
-    path('logout/', logout_view, name='logout'),
-    path('email-confirmation-sent/', email_confirmation_sent, name='email_confirmation_sent'),
-    path('confirm-email/<str:token>/', confirm_email, name='confirm_email'),
-    path('forgot-password/', forgot_password, name='forgot_password'),
-    path('reset-password/<str:token>/', reset_password, name='reset_password'),
-    path('change-password/', change_password, name='change_password'),
+    path('books', RedirectView.as_view(url='/books/', permanent=False)),  # /books -> /books/
+    path('books/', BooksListView.as_view(), name='books_list'),
+    path('books/create/', BooksCreateView.as_view(), name='books_create'),
+    path('books/update/<int:pk>/', BooksUpdateView.as_view(), name='books_update'),
+    path('books/delete/<int:pk>/', BooksDeleteView.as_view(), name='books_delete'),
+    path('books/detail/<int:pk>/', BooksDetailView.as_view(), name='books_detail'),
 ]

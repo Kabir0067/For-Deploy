@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Books List</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .book-list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .book-item {
+            background: white;
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .book-item:hover {
+            transform: scale(1.02);
+        }
+
+        .book-cover {
+            width: 80px;
+            height: 110px; /* Пропорции книжной обложки лучше квадрата */
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 20px;
+            background-color: #f3f4f6;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .book-info {
+            flex-grow: 1;
+        }
+
+        .book-title {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .book-author {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .book-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #059669;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Premium Collection</h1>
+
+    <ul class="book-list">
+        {% for book in books %}
+            <li class="book-item">
+                <!-- 
+                  СОВЕТ ПО КАРТИНКАМ: 
+                  1. Убедитесь, что {{ book.image }} содержит полный URL (http...) или путь от корня (/static/img.jpg)
+                  2. Добавлен стандартный "placeholder", если картинка не найдется
+                -->
+                <img
+  src="{% if book.img %}{{ book.img.url }}{% else %}https://via.placeholder.com/80x110?text=No+Image{% endif %}"
+  alt="{{ book.title }}"
+  class="book-cover"
+  onerror="this.src='https://via.placeholder.com/80x110?text=No+Image';"
+>
+                
+                <div class="book-info">
+                    <span class="book-title">{{ book.title }}</span>
+                    <span class="book-author">by {{ book.author }}</span>
+                </div>
+
+                <div class="book-price">${{ book.price }}</div>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
